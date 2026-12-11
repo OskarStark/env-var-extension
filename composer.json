@@ -15,14 +15,13 @@
         }
     ],
     "require": {
-        "php": ">=7.4",
-        "twig/twig": "^2.6 || ^3.0"
+        "php": ">=8.2",
+        "twig/twig": "^3.0"
     },
     "require-dev": {
-        "ergebnis/test-util": "^1.4",
-        "friendsofphp/php-cs-fixer": "^2.18.3",
+        "friendsofphp/php-cs-fixer": "^3.95",
         "phpstan/phpstan": "^2.1",
-        "phpunit/phpunit": "^8.5 || ^9.0",
+        "phpunit/phpunit": "^11.5 || ^12.5",
         "rector/rector": "^2.3"
     },
     "config": {

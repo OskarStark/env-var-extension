@@ -14,7 +14,7 @@ $finder = PhpCsFixer\Finder::create()
     ->in('tests')
 ;
 
-return PhpCsFixer\Config::create()
+return (new PhpCsFixer\Config())
     ->setRiskyAllowed(true)
     ->setRules([
         '@Symfony' => true,
@@ -27,10 +27,11 @@ return PhpCsFixer\Config::create()
         'no_unused_imports' => true,
         'ordered_class_elements' => true,
         'ordered_imports' => true,
-        'php_unit_test_case_static_method_calls' => true,
-        'psr4' => true,
+        'php_unit_test_case_static_method_calls' => ['call_type' => 'self'],
+        'psr_autoloading' => true,
         'single_line_throw' => false,
     ])
     ->setFinder($finder)
     ->setUsingCache(true)
+    ->setCacheFile('.build/php-cs-fixer/.php-cs-fixer.cache')
 ;

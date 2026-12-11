@@ -15,7 +15,7 @@ jobs:
         strategy:
             matrix:
                 php-version:
-                    - '7.4'
+                    - '8.2'
 
         steps:
             - name: "Checkout code"
@@ -34,7 +34,7 @@ jobs:
                   composer-options: "--prefer-dist"
 
             - name: "Run friendsofphp/php-cs-fixer"
-              run: "vendor/bin/php-cs-fixer fix --diff --diff-format=udiff --verbose"
+              run: "vendor/bin/php-cs-fixer fix --diff --verbose --dry-run"
 
     rector:
         name: "Rector"
@@ -77,7 +77,7 @@ jobs:
         strategy:
             matrix:
                 php-version:
-                    - '7.4'
+                    - '8.2'
 
         steps:
             - name: "Checkout code"
@@ -108,13 +108,11 @@ jobs:
         strategy:
             matrix:
                 php-version:
-                    - '7.4'
-                    - '8.0'
-                    - '8.1'
                     - '8.2'
                     - '8.3'
                     - '8.4'
                     - '8.5'
+                    - '8.6'
                 dependencies:
                     - 'lowest'
                     - 'highest'
@@ -141,4 +139,4 @@ jobs:
                   composer-options: "--prefer-dist"
 
             - name: Run tests
-              run: vendor/bin/phpunit -v
+              run: vendor/bin/phpunit

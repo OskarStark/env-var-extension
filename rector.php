@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 use Rector\CodeQuality\Rector\Attribute\SortAttributeNamedArgsRector;
 use Rector\CodeQuality\Rector\ClassMethod\LocallyCalledStaticMethodToNonStaticRector;
-use Rector\CodeQuality\Rector\FuncCall\SimplifyRegexPatternRector;
 use Rector\CodeQuality\Rector\FuncCall\SortCallLikeNamedArgsRector;
 use Rector\Config\RectorConfig;
 use Rector\DeadCode\Rector\ClassMethod\RemoveUnusedPublicMethodParameterRector;
@@ -20,7 +19,7 @@ return RectorConfig::configure()
         __DIR__.'/tests',
     ])
     ->withCache('.build/rector')
-    ->withPhpVersion(PhpVersion::PHP_74)
+    ->withPhpVersion(PhpVersion::PHP_82)
     ->withImportNames(importShortClasses: false)
     ->withParallel()
     ->withPhpSets()
@@ -28,13 +27,11 @@ return RectorConfig::configure()
     ->withPreparedSets(
         deadCode: true,
         codeQuality: true,
-        earlyReturn: true,
         phpunitCodeQuality: true,
     )
     ->withSkip([
         SortAttributeNamedArgsRector::class,
         SortCallLikeNamedArgsRector::class,
-        SimplifyRegexPatternRector::class, // Keep explicit regex patterns for better readability
         RemoveUnusedPublicMethodParameterRector::class => [
             __DIR__.'/src/EventListener', // Keep event args in listeners for consistency
         ],

@@ -5,7 +5,7 @@ phpstan: vendor
 
 .PHONY: cs
 cs: vendor
-	php vendor/bin/php-cs-fixer fix --diff --diff-format=udiff --verbose
+	php vendor/bin/php-cs-fixer fix --diff --verbose
 
 .PHONY: rector
 rector:
@@ -13,7 +13,7 @@ rector:
 
 .PHONY: test
 test: vendor
-	php vendor/bin/phpunit -v
+	php vendor/bin/phpunit
 
 .PHONY: vendor
 vendor: composer.json composer.lock
