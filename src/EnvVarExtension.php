@@ -26,11 +26,11 @@ final class EnvVarExtension extends AbstractExtension
         return [
             new TwigFunction(
                 'env',
-                [$this, 'getEnv']
+                $this->getEnv(...)
             ),
             new TwigFunction(
                 'has_env',
-                [$this, 'hasEnv']
+                $this->hasEnv(...)
             ),
         ];
     }

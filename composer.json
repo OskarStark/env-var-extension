@@ -15,8 +15,8 @@
         }
     ],
     "require": {
-        "php": ">=7.4",
-        "twig/twig": "^2.6 || ^3.0"
+        "php": ">=8.2",
+        "twig/twig": "^3.0"
     },
     "require-dev": {
         "ergebnis/test-util": "^1.4",
