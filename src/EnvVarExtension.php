@@ -52,6 +52,7 @@ final class EnvVarExtension extends AbstractExtension
     public function hasEnv(string $env): bool
     {
         $env = self::validate($env);
+
         return (bool) getenv($env);
     }
 
